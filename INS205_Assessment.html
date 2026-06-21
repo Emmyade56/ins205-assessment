@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<!-- TASK 1: DOCTYPE declaration establishes this as an HTML5 document.
+     The lang="en" attribute helps browsers and screen readers identify
+     the page's primary language as English. -->
+<html lang="en">
+
+<head>
+  <!-- TASK 1: charset="UTF-8" ensures the browser correctly encodes
+       all characters, including special symbols and punctuation. -->
+  <meta charset="UTF-8">
+
+  <!-- viewport meta tag makes the page scale correctly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TASK 1: A meaningful page title that includes the student's name. -->
+  <title>Adeboye Oluwashina Ayomi Emmanuel — INS205 Assessment | University of Jos</title>
+
+  <style>
+    /* ============================================================
+       GLOBAL RESET
+       Removes default browser margins and padding, and switches
+       all elements to border-box sizing so padding is included
+       inside declared widths — this makes layout math predictable.
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============================================================
+       BODY — BASE TYPOGRAPHY & BACKGROUND
+       System font stack avoids any external font dependency.
+       A very light blue-gray (#eef2ff) background makes white
+       content cards feel visually elevated above the page.
+       ============================================================ */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #1e293b;
+      background-color: #eef2ff;
+    }
+
+    /* ============================================================
+       HEADER / HERO SECTION
+       Deep navy-to-blue gradient creates a strong visual identity.
+       The clip-path polygon slices a diagonal bottom edge —
+       this is the page's signature design element that separates
+       it from a plain rectangular block.
+       text-align: center on the header is what centers the h1.
+       ============================================================ */
+    header {
+      background: linear-gradient(135deg, #0a1628 0%, #1d4ed8 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 72px 24px 110px;
+
+      /* clip-path: four coordinates — top-left, top-right,
+         bottom-right (indented), bottom-left (full height).
+         Creates a slanted lower edge. */
+      clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);
+      margin-bottom: -20px;
+    }
+
+    /* ============================================================
+       TASK 1: h1 — Page Heading
+       Must be centered (via parent header's text-align: center)
+       and visually distinct from body text.
+       Large font-size, bold weight, uppercase transform, wide
+       letter-spacing, and a blue ::after accent bar all combine
+       to make this clearly different from any paragraph text.
+       ============================================================ */
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    /* Decorative accent bar displayed below the h1 text.
+       Defined as a pseudo-element so no extra HTML is needed. */
+    h1::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      background: #60a5fa;
+      border-radius: 2px;
+      margin: 14px auto 0;   /* auto left/right auto-centers the bar */
+    }
+
+    /* Subtitle line — course name and institution */
+    header .subtitle {
+      font-size: 1rem;
+      color: #93c5fd;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Tagline — personal quote below the subtitle */
+    header .tagline {
+      font-size: 0.95rem;
+      color: #bfdbfe;
+      margin-top: 12px;
+      font-style: italic;
+      letter-spacing: 0.2px;
+    }
+
+    /* ============================================================
+       MAIN CONTENT WRAPPER
+       max-width and auto horizontal margins center the block.
+       Padding adds breathing room, especially on mobile.
+       ============================================================ */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* ============================================================
+       TASK 2: SECTION CARDS
+       Each <section> is styled as a white card with rounded corners,
+       a subtle drop shadow for depth, and a left accent border
+       that visually connects all sections as a unified system.
+       ============================================================ */
+    section {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px rgba(10, 22, 40, 0.08);
+      border-left: 5px solid #1d4ed8;
+
+      /* Smooth lift animation on hover */
+      transition: transform 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Section heading (h2) — small, uppercase, blue, with a bottom rule */
+    section h2 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #1d4ed8;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    section p {
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       INFO GRID (About Me section)
+       CSS Grid with two columns displays key–value pairs neatly.
+       A <dl> (definition list) is used because it is semantically
+       correct HTML for labelled data like name, matric, level.
+       ============================================================ */
+    dl.info-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      row-gap: 10px;
+      column-gap: 16px;
+    }
+
+    dl.info-grid dt {
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #1d4ed8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-top: 2px;
+    }
+
+    dl.info-grid dd {
+      color: #1e293b;
+    }
+
+    /* Divider line between the info grid and the bio paragraphs */
+    .bio-text {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* ============================================================
+       HIGHLIGHT PILL — used to emphasize course name inline
+       ============================================================ */
+    .pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 2px 12px;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ============================================================
+       TASK 2: CONTACT SECTION — SEND EMAIL BUTTON
+       The anchor element is styled to look like a button.
+       id="send-btn" is required by the Task 3 script below.
+       The background color set here is a placeholder — the
+       Task 3 script will replace it with the matric-derived color.
+       ============================================================ */
+    .contact-intro {
+      margin-bottom: 20px;
+    }
+
+    .contact-email {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .contact-email span {
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    .btn-wrapper {
+      text-align: center;
+    }
+
+    /* The button itself: styled anchor with id="send-btn".
+       display: inline-block is needed because <a> is inline by default
+       and we need padding to work properly as a block-like button. */
+    #send-btn {
+      display: inline-block;
+      padding: 14px 52px;
+      background: #1d4ed8;     /* default color — overridden by JS */
+      color: #ffffff;
+      text-decoration: none;   /* removes the underline from the link */
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    #send-btn:hover {
+      opacity: 0.87;
+      transform: translateY(-2px);   /* lifts button slightly on hover */
+    }
+
+    #send-btn:active {
+      transform: translateY(0);      /* snaps back on click */
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    /* ============================================================
+       RESPONSIVE DESIGN
+       On narrow screens, reduce heading size and simplify the
+       info-grid layout so content stays readable without overflow.
+       ============================================================ */
+    @media (max-width: 540px) {
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      section {
+        padding: 28px 20px;
+      }
+
+      /* Stack label above value on small screens */
+      dl.info-grid {
+        grid-template-columns: 1fr;
+        row-gap: 2px;
+      }
+
+      dl.info-grid dt {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+       The h1 is centered via text-align: center on the parent
+       header element. The text is further distinguished by its
+       large font size, uppercase transform, bold weight, wide
+       letter-spacing, and the blue pseudo-element bar below it.
+       ============================================================ -->
+  <header>
+    <h1>Adeboye Oluwashina Ayomi Emmanuel</h1>
+    <p class="subtitle">INS205 &mdash; Application Design &amp; Development &bull; University of Jos</p>
+    <p class="tagline">&ldquo;Building solutions with code, defending attacks on the pitch.&rdquo; &#9917;&#128187;</p>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         TASK 2: SECTION 1 — ABOUT ME
+         Contains the student's full name, department, faculty,
+         matriculation number, level, and university as required,
+         followed by a personal profile paragraph.
+         ============================================================ -->
+    <section id="about">
+      <h2>About Me</h2>
+
+      <!-- dl (definition list) is the semantically correct HTML
+           element for a set of term-description pairs like this. -->
+      <dl class="info-grid">
+        <dt>Full Name</dt>
+        <dd>Adeboye Oluwashina Ayomi Emmanuel</dd>
+
+        <dt>Department</dt>
+        <dd>Computer Science</dd>
+
+        <dt>Faculty</dt>
+        <dd>Faculty of Computing</dd>
+
+        <dt>Matric Number</dt>
+        <dd>UJ/2024/NS/0659</dd>
+
+        <dt>Level</dt>
+        <dd>200 Level</dd>
+
+        <dt>University</dt>
+        <dd>University of Jos, Plateau State, Nigeria</dd>
+      </dl>
+
+      <!-- Personal profile — separated from the grid by a top border -->
+      <div class="bio-text">
+        <p>
+          I am Adeboye Oluwashina Ayomi Emmanuel, a 200-level Computer Science student
+          at the University of Jos. I am passionate about technology, software development,
+          and solving real-world problems through programming. My journey in tech has exposed
+          me to different programming concepts and has strengthened my interest in creating
+          useful digital solutions.
+        </p>
+        <p>
+          Outside academics, I am deeply involved in football and aspire to become a
+          professional football player. Football has taught me discipline, teamwork,
+          consistency, and leadership — qualities that also help me grow as a developer.
+        </p>
+        <p>
+          Currently, I am improving my skills in Python, CSS, and JavaScript while working
+          toward my long-term goal of becoming both a Full Stack Developer and a
+          Cybersecurity Expert.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SKILLS SECTION
+         Lists programming languages, web technologies, and interests.
+         ============================================================ -->
+    <section id="skills">
+      <h2>Skills</h2>
+
+      <p>Programming Languages: Python, JavaScript</p>
+      <p>Web Technologies: HTML5, CSS3</p>
+      <p>Other Interests: Football, Software Development, Cybersecurity</p>
+    </section>
+
+
+    <!-- ============================================================
+         TASK 2: SECTION 2 — ABOUT THIS PAGE
+         Describes the purpose of the page and which course it
+         relates to, with additional reflective content.
+         ============================================================ -->
+    <section id="about-page">
+      <h2>About This Page</h2>
+
+      <p>
+        This webpage was developed as part of the
+        <span class="pill">INS205 &mdash; Application Design and Development</span>
+        course assessment at the University of Jos.
+      </p>
+
+      <p>
+        One of the things I find most interesting about web development is the ability
+        to solve problems with code while also creating visually appealing and
+        user-friendly experiences. Web development combines creativity with logical
+        thinking, making it one of the most exciting areas of technology.
+      </p>
+
+      <p>
+        This project demonstrates the use of <strong>HTML5</strong>, <strong>CSS3</strong>,
+        and basic <strong>JavaScript</strong> to create a responsive and interactive personal
+        webpage. Through this assessment, I gained a better understanding of web page
+        structure, styling techniques, responsive design, and user interface development.
+      </p>
+
+      <p>
+        As I continue my journey in technology, I hope to build advanced web applications,
+        contribute to innovative projects, and develop expertise in both Full Stack
+        Development and Cybersecurity.
+      </p>
+    </section>
+
+
+    <!-- ============================================================
+         TASK 2: CONTACT SECTION
+         The anchor tag below is styled to look like a button.
+         Its href uses a mailto: URL so that clicking it opens the
+         user's default email client with the address pre-filled.
+         The id="send-btn" attribute is required by the Task 3 script.
+         The visible text reads exactly "Send Email" as specified.
+         ============================================================ -->
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <p class="contact-intro">
+        Feel free to reach out — whether it's about coursework, collaboration,
+        or anything else. Click the button below and your email client will open
+        with my university address already filled in.
+      </p>
+
+      <p class="contact-email">
+        Email: <span>2024NS0659@unijos.edu.ng</span>
+      </p>
+
+      <div class="btn-wrapper">
+        <!--
+          mailto: href makes this anchor work as a functional email link.
+          Clicking it prompts the user's email client to compose a message
+          to this address. id="send-btn" must remain exactly as-is —
+          the Task 3 script below looks for this id to apply the color.
+        -->
+        <a id="send-btn" href="mailto:2024NS0659@unijos.edu.ng">Send Email</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>&copy; 2026 Adeboye Oluwashina Ayomi Emmanuel &bull; University of Jos &bull; INS205</p>
+  </footer>
+
+
+  <!-- ============================================================
+       TASK 3: MATRIC NUMBER TO BUTTON COLOUR SCRIPT
+       Placed just before the closing </body> tag as instructed.
+       The script hashes the matric number string to produce a
+       deterministic integer, maps it to a colour hue (0–359°),
+       and applies that unique HSL colour to the #send-btn element.
+       Only the matric constant value below was changed.
+       Everything else is left exactly as provided.
+       ============================================================ -->
+  <script>
+    /* -------------------------------------------------------
+       Matric-number → button colour
+       Replace the matric value below with your own number.
+       ------------------------------------------------------- */
+    const matric = "UJ/2024/NS/0659"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+    /* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */
+
+    function hashString(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+      }
+      return hash;
+    }
+
+    // Normalise input
+    const normalised = matric.trim().toUpperCase();
+
+    // Map the hash to a hue value between 0 and 359 degrees
+    const hue = hashString(normalised) % 360;
+
+    // Build an HSL colour: fixed saturation & lightness, varying hue
+    const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+    // Apply the colour to the Send Email button
+    document.getElementById("send-btn").style.background = buttonColour;
+  </script>
+
+</body>
+</html>
